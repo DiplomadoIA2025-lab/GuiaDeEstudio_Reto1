@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio: Reto 1</title>
+    <!-- Incluimos Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos para el "stepper" o navegador de diapositivas */
+        .stepper-btn {
+            @apply border-2 border-slate-700 bg-slate-800 text-slate-400 py-2 px-4 rounded-full font-semibold transition-all duration-300;
+        }
+        .stepper-btn.active {
+            @apply bg-sky-600 text-white border-sky-500 shadow-lg shadow-sky-600/30;
+        }
+        .stepper-line {
+            @apply h-1 w-full bg-slate-700;
+        }
+        
+        /* Estilos para los bloques de contenido */
+        .slide-content {
+            display: none; /* Ocultos por defecto */
+        }
+        .slide-content.active {
+            display: block; /* Se muestra el activo */
+        }
+
+        /* Bloque de Analogía */
+        .analogy-box {
+            @apply bg-sky-900 bg-opacity-40 border border-sky-700 p-5 rounded-lg mt-4 text-sky-100;
+        }
+        
+        /* Bloque de Mini-Reto */
+        .challenge-box {
+            @apply bg-green-900 bg-opacity-40 border border-green-700 p-5 rounded-lg mt-6;
+        }
+
+        /* Estilo del bloque de código */
+        pre {
+            @apply bg-slate-950 border border-slate-700 rounded-lg p-4 text-sm text-gray-200 overflow-x-auto;
+        }
+        code {
+            @apply bg-slate-700 text-sky-300 rounded px-1.5 py-0.5 font-mono;
+        }
+        pre code {
+            @apply bg-transparent text-inherit rounded-none p-0;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-200 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Título Principal -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-black text-sky-400">Guía de Estudio: Reto 1 🚀</h1>
+            <p class="text-xl text-gray-300 mt-2">¡El primer paso pa' ser un duro/a en IA!</p>
+            
+        </header>
+
+        <!-- Navegador de Diapositivas (Stepper) -->
+        <nav class="flex items-center justify-between mb-8 max-w-3xl mx-auto">
+            <button class="stepper-btn active" data-step="0">1</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="1">2</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="2">3</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="3">4</button>
+            <div class="stepper-line"></div>
+            <button class="stepper-btn" data-step="4">5</button>
+        </nav>
+
+        <!-- Contenedor de Diapositivas -->
+        <main class="bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-6 md:p-10 min-h-[400px]">
+
+            <!-- Diapositiva 0: Introducción -->
+            <section class="slide-content active" data-slide="0">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                    Módulo 1: ¿Qué es Colab y "Pandas"?
+                </h2>
+                <p class="text-lg mb-4">¡Quiubo, veci! Antes de meternos con el reto, empecemos por el principio. Vamos a usar <b>Google Colab</b>. Piense en Colab como un "cuaderno de apuntes" digital que vive en internet y que, además, ¡sabe ejecutar código Python!</p>
+                <p class="text-lg mb-4">Python, por sí solo, es como un taller con herramientas básicas. Para hacer trabajos pesados, como analizar miles de datos, traemos "cajas de herramientas" especiales llamadas <b>Librerías</b>.</p>
+                
+                <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 Analogía de la Caja de Herramientas</p>
+                    <p>Piense en Python como un taller vacío. Usted puede sumar y restar.</p>
+                    <p>Si quiere trabajar con tablas (como un Excel), usted grita: "¡Tráiganme la caja de <b>Pandas</b>!".</p>
+                </div>
+
+                <p class="text-lg my-4">La "caja de herramientas" para leer y manipular tablas se llama <b>Pandas</b>. Para usarla, primero debemos "importarla" a nuestro cuaderno. Y como somos eficientes, le ponemos un apodo (alias) corto: <code>pd</code>.</p>
+                
+                <p class="font-semibold text-xl mt-6">El Primer Comando:</p>
+                <pre><code class="language-python">import pandas as pd</code></pre>
+                
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto de Aplicación</p>
+                    <p class="mb-2">¡Su turno! Vaya a Google Colab, cree un nuevo cuaderno y en la primera celda de código, escriba el comando para importar Pandas con su apodo <code>pd</code>. Luego, presione (Shift + Enter) para ejecutarlo.</p>
+                    <p class="text-sm text-gray-400">Si no sale ningún error, ¡lo logró! ¡Ya tiene la caja de herramientas en su taller!</p>
+                </div>
+            </section>
+
+            <!-- Diapositiva 1: Cargar Datos -->
+            <section class="slide-content" data-slide="1">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                    Módulo 2: Cargar los Datos (¡El CSV!)
+                </h2>
+                <p class="text-lg mb-4">Listo, veci. Ya tenemos la caja <code>pd</code>. Ahora, vamos a usar una de sus mejores herramientas: <code>read_csv()</code>. Este comando "lee archivos CSV". Un CSV es, básicamente, una tabla de Excel súper simple.</p>
+                <p class="text-lg mb-4">Lo mejor es que <code>read_csv()</code> puede leer archivos directo de una URL. No necesita descargar nada. ¡Es como pedir un domicilio de datos!</p>
+
+                <p class="font-semibold text-xl mt-6">Variables: Las "Cajitas" pa' Guardar Cosas</p>
+                <p class="text-lg mb-4">Cuando cargamos los datos, ¿dónde quedan? Tenemos que guardarlos en una <b>variable</b>. Piense en una variable como una "cajita" con un nombre (una etiqueta). Usamos el signo <b><code>=</code></b> para "guardar" o "asignar".</p>
+
+                <pre><code class="language-python"># 1. Creamos una "cajita" (variable) para la URL
+url = "https://archive.ics.uci.edu/static/public/186/data.csv"
+
+# 2. Usamos la herramienta de "pd" para leer la URL y guardamos la tabla en OTRA "cajita"
+df_wine_quality = pd.read_csv(url)</code></pre>
+                
+                <p class="text-lg my-4">Esa "cajita" <code>df_wine_quality</code> ahora contiene toda la tabla de vinos. A esa tabla, Pandas la llama un <b>DataFrame</b>.</p>
+
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: ¡Chismosear!</p>
+                    <p class="mb-2">En Colab, después de cargar los datos, ¿cómo sabemos que sí funcionó? ¡"Chismoseando" la tabla! Escriba este comando en una celda nueva y ejecútelo:</p>
+                    <pre><code class="language-python">df_wine_quality.head()</code></pre>
+                    <p class="text-sm text-gray-400 mt-2"><code>.head()</code> (cabeza) le mostrará las primeras 5 filas de su tabla. ¡Es el "control de calidad" del programador!</p>
+                </div>
+            </section>
+
+            <!-- Diapositiva 2: Filtrar Datos -->
+            <section class="slide-content" data-slide="2">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+                    Módulo 3: "Colar" los Datos (Filtrar)
+                </h2>
+                <p class="text-lg mb-4">¡Pilas, veci! El reto no nos pide *todos* los vinos. Nos pide un "subconjunto" con calidad <b>5, 6 y 7</b>.</p>
+                <p class="text-lg mb-4">Tenemos que "colar" o <b>filtrar</b> nuestra tabla <code>df_wine_quality</code>. El proceso es de 3 pasos:</p>
+
+                <ol class="list-decimal list-inside text-lg space-y-3 mt-4">
+                    <li><b>Agarrar la columna que nos importa:</b><br>
+                        Le decimos a Pandas que queremos ver *solo* la columna "quality". Se hace con corchetes <code>[]</code> y el nombre de la columna:
+                        <pre><code>df_wine_quality['quality']</code></pre>
+                    </li>
+                    
+                    <li><b>Definir nuestro "combo" de valores:</b><br>
+                        Queremos los vinos que estén en el combo (o "lista") <code>[5, 6, 7]</code>.
+                    </li>
+
+                    <li><b>Usar el poder <code>.isin()</code>:</b><br>
+                        <code>.isin()</code> es un comando que pregunta, fila por fila, "¿esta calidad SÍ ESTÁ EN el combo?". Esto nos da una lista de "Verdadero" y "Falso".
+                        <pre><code>df_wine_quality['quality'].isin([5, 6, 7])</code></pre>
+                    </li>
+                </ol>
+
+                <p class="text-lg my-4">¡Y ahora la magia! Metemos esa lista de "Verdadero/Falso" dentro de la tabla original. Pandas es tan pilo que entiende que solo queremos las filas que dijeron "Verdadero".</p>
+                
+                <pre><code class="language-python"># Guardamos el resultado en una NUEVA "cajita"
+df_filtered_quality = df_wine_quality[ df_wine_quality['quality'].isin([5, 6, 7]) ]</code></pre>
+
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: Otros Filtros</p>
+                    <p class="mb-2">¡Practique! Intente crear una nueva variable <code>df_raros</code> que contenga solo los vinos con calidad <b>3 y 9</b>. (¡Son los más raros!).</p>
+                    <pre><code class="language-python"># Pista: ¡Solo tiene que cambiar la lista!
+df_raros = df_wine_quality[ df_wine_quality['quality'].isin([3, 9]) ]
+
+# Chismosee el resultado:
+print(df_raros.shape)</code></pre>
+                </div>
+            </section>
+            
+            <!-- Diapositiva 3: El Tamaño -->
+            <section class="slide-content" data-slide="3">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v4m0 0h-4m4 0l-5-5" /></svg>
+                    Módulo 4: ¿Qué tan grande quedó? (.shape)
+                </h2>
+                <p class="text-lg mb-4">¡Ya casi, veci! Tenemos nuestra tabla filtrada guardada en la "cajita" <code>df_filtered_quality</code>.</p>
+                <p class="text-lg mb-4">El último paso del reto es "imprimir el tamaño del nuevo dataframe". Todas las tablas de Pandas (DataFrames) tienen una "etiqueta" que nos dice su tamaño. Esa etiqueta se llama <b><code>.shape</code></b> (que significa "forma").</p>
+
+                <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 Propiedad vs. Función (El error del paréntesis)</p>
+                    <p>¡Ojo a esto! Hay "funciones" (que hacen algo) y "propiedades" (que son algo).</p>
+                    <p><code>.head()</code> es una <b>función</b> (¡le pedimos que "muestre"!), por eso lleva paréntesis <code>()</code>.</p>
+                    <p><code>.shape</code> es una <b>propiedad</b> (es la "etiqueta" del tamaño que la tabla ya *tiene*). <b>¡No lleva paréntesis!</b> Si le pone <code>.shape()</code>, ¡le da error!</p>
+                </div>
+
+                <p class="text-lg my-4">Para mostrar el tamaño en la pantalla, usamos el comando que ya conocemos: <b><code>print()</code></b>.</p>
+                
+                <pre><code class="language-python">print(df_filtered_quality.shape)</code></pre>
+                
+                <p class="text-lg my-4">Cuando ejecute eso, Colab le va a mostrar una <b>Tupla</b>. Una tupla es solo una lista de valores que no se puede cambiar, y va entre paréntesis.</p>
+                
+                <p class="font-semibold text-xl mt-6">La Respuesta:</p>
+                <pre><code>(6053, 13)</code></pre>
+                
+                <p class="text-lg my-4"><b>¿Y eso qué significa?</b><br>Es la "traducción" de Pandas:<br>"Jefe, la tabla <code>df_filtered_quality</code> tiene <b>6053 filas</b> (vinos) y <b>13 columnas</b> (características)".</p>
+
+                <div class="challenge-box">
+                    <p class="font-bold text-green-300 text-lg">🧠 Mini-Reto: Comparar</p>
+                    <p class="mb-2">¿Y qué tan grande era la tabla *original*? Escriba esto en Colab y compare los números:</p>
+                    <pre><code class="language-python">print("Tamaño Original:", df_wine_quality.shape)
+print("Tamaño Filtrado:", df_filtered_quality.shape)</code></pre>
+                    <p class="text-sm text-gray-400 mt-2">Verá que la original tenía 6497 filas. ¡Nuestro filtro eliminó 444 vinos que no tenían calidad 5, 6 o 7!</p>
+                </div>
+            </section>
+
+            <!-- Diapositiva 4: Solución -->
+            <section class="slide-content" data-slide="4">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Módulo 5: ¡Armemos el Rompecabezas! (Solución Reto 1)
+                </h2>
+                <p class="text-lg mb-4">¡Listo, veci! Ya tiene todos los conceptos. El Reto 1 era juntar todos estos pasos en un solo bloque de código y responder la pregunta.</p>
+                
+                <p class="font-semibold text-xl mt-6">El Código Completo del Reto 1:</p>
+                <pre><code class="language-python"># Paso 1: Importar la "caja de herramientas" Pandas
+import pandas as pd
+
+# Paso 2: Cargar los datos desde la URL en una "cajita" (DataFrame)
+df_wine_quality = pd.read_csv("https://archive.ics.uci.edu/static/public/186/data.csv")
+
+# Paso 3: "Colar" los datos. Crear una nueva tabla solo con calidad 5, 6 o 7
+df_filtered_quality = df_wine_quality[ df_wine_quality['quality'].isin([5, 6, 7]) ]
+
+# Paso 4: Imprimir el tamaño (shape) de la nueva tabla filtrada
+print(df_filtered_quality.shape)</code></pre>
+
+                <p class="font-semibold text-xl mt-6">La Salida (Output) en Colab:</p>
+                <pre><code>(6053, 13)</code></pre>
+
+                <p class="text-lg my-4">Ahora, mire la pregunta del reto:</p>
+                <p class="text-lg my-4 italic bg-slate-700 p-4 rounded-lg">¿Cuál es la respuesta correcta?<br>
+                    a. (4974, 13)<br>
+                    b. (4000, 13)<br>
+                    c. (6053, 13)<br>
+                    d. (6497, 13)</p>
+                
+                <p class="text-lg my-4">¡Ahí está! El código nos dio la respuesta. <b>La correcta es la C</b>.</p>
+
+                <div class="analogy-box">
+                    <p class="font-bold text-sky-300 text-lg">💡 ¿Qué eran las otras opciones (cáscaras)?</p>
+                    <p><b>(6497, 13):</b> Esta era la respuesta si se le olvidaba filtrar (era el <code>.shape</code> de la tabla *original*).</p>
+                    <p><b>(4974, 13):</b> ¡Esta es la respuesta de los Retos 2 y 3! (cuando filtra por <code>[5, 6]</code>). ¡Una trampa pa' confundirlo de reto!</p>
+                </div>
+                
+                <p class="text-2xl font-bold text-center mt-8 text-green-400">¡Felicitaciones, veci! ¡Ya domina el Reto 1!</p>
+
+            </section>
+
+        </main>
+
+        <!-- Botones de Navegación -->
+        <footer class="flex justify-between mt-8">
+            <button id="prev-btn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                &larr; Anterior
+            </button>
+            <button id="next-btn" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                Siguiente &rarr;
+            </button>
+        </footer>
+
+    </div>
+
+    <script>
+        let currentStep = 0;
+        const slides = document.querySelectorAll('.slide-content');
+        const stepperButtons = document.querySelectorAll('.stepper-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const totalSteps = slides.length;
+
+        function showSlide(step) {
+            // Ocultar todas las diapositivas
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            // Mostrar la diapositiva actual
+            document.querySelector(`.slide-content[data-slide="${step}"]`).classList.add('active');
+
+            // Actualizar botones del stepper
+            stepperButtons.forEach((btn, index) => {
+                if (index === step) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Actualizar botones de navegación
+            prevBtn.disabled = (step === 0);
+            nextBtn.disabled = (step === totalSteps - 1);
+        }
+
+        // Event Listeners para botones de navegación
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                showSlide(currentStep);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                showSlide(currentStep);
+            }
+        });
+
+        // Event Listeners para botones del stepper
+        stepperButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentStep = parseInt(btn.dataset.step);
+                showSlide(currentStep);
+            });
+        });
+
+        // Inicializar la primera diapositiva
+        showSlide(currentStep);
+    </script>
+
+</body>
+</html>
